@@ -1,0 +1,21 @@
+{
+  "name": "powerpoint-video-studio",
+  "version": "0.1.0",
+  "repository": "https://github.com/Kavee-ginty/powerpoint-video-studio",
+  "author": {"name": "Kavee-ginty", "url": "https://github.com/Kavee-ginty"},
+  "description": "Create editable animated PowerPoint videos with narration, music and visual resources on Windows.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PowerPoint Video Studio",
+    "shortDescription": "Animate editable PowerPoint videos",
+    "longDescription": "Plan and build PowerPoint scenes, animate components, add native transitions, prepare visual resources, integrate recordings, narration and background music, generate timed subtitles, and export MP4 through desktop PowerPoint. Native automation requires Windows and installed Microsoft PowerPoint. Image generation and transcription use tools available in the user's Codex environment.",
+    "category": "Productivity",
+    "capabilities": [
+      "Editable component animation",
+      "Native PowerPoint transitions",
+      "Narration and background music",
+      "Visual resource preparation",
+      "Native MP4 export and SRT captions"
+    ]
+  }
+}

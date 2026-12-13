@@ -1,0 +1,10 @@
+{
+  "name": "powerpoint-video-studio",
+  "interface": {"displayName": "PowerPoint Video Studio"},
+  "plugins": [{
+    "name": "powerpoint-video-studio",
+    "source": {"source": "local", "path": "./"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+    "category": "Productivity"
+  }]
+}
