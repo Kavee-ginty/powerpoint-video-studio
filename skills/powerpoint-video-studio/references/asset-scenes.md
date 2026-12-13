@@ -69,7 +69,7 @@ scene.json:
 }
 ~~~
 
-Library paths resolve from the library JSON location. Scene element order is back-to-front. Each instance remains an independent image shape. Use fit contain for actors; stretch is explicit and should be reserved for intentional deformation or backgrounds that were designed to match the frame. Rotation and horizontal/vertical flips apply to the individual instance, not the shared source file.
+Library paths resolve from the library JSON location. Local picture/audio/video paths already in the scene resolve from the original scene JSON and are rebased when the output is written elsewhere. Scene element order is back-to-front. Each instance remains an independent image shape. Use fit contain for actors; stretch is explicit and should be reserved for intentional deformation or backgrounds that were designed to match the frame. Rotation and horizontal/vertical flips apply to the individual instance, not the shared source file.
 
 ~~~powershell
 python "<skill>/scripts/scene_assets.py" check "<library.json>"

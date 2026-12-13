@@ -1,4 +1,4 @@
 interface:
   display_name: "PowerPoint Video Studio"
   short_description: "Generate assets and animate PowerPoint scenes"
-  default_prompt: "Use $powerpoint-video-studio to create custom PowerPoint scenes with generated or supplied assets and independently animated components."
+  default_prompt: "Use $powerpoint-video-studio to create a clear app explainer with sparse text, large visuals, custom animated scenarios and my real workflow recordings."

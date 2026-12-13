@@ -109,6 +109,14 @@ def compose(library_path, scene_path, output):
                 raise ValueError(f"Slide {number}: element names must be present and unique")
             slide_names.add(name.casefold())
             if "asset" not in element:
+                if element.get("kind") in ("picture", "audio", "video") and element.get("path"):
+                    file = Path(element["path"])
+                    if not file.is_absolute():
+                        file = (scene_path.parent / file).resolve()
+                        try:
+                            element["path"] = os.path.relpath(file, output.resolve().parent)
+                        except ValueError:  # Different Windows volumes.
+                            element["path"] = str(file)
                 continue
             asset_id = element["asset"]
             if asset_id not in assets:

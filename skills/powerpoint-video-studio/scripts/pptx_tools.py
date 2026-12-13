@@ -70,14 +70,24 @@ def serialize(root, original=b""):
 
 def audit(path):
     files = read_package(path)
+    return audit_files(files)
+
+
+def audit_files(files):
     errors, external = [], []
+    parsed = {}
+    for part, data in files.items():
+        if part.endswith((".xml", ".rels")):
+            try:
+                parsed[part] = E.fromstring(data)
+            except E.ParseError as exc:
+                errors.append(f"{part}: {exc}")
+    relationship_ids = {}
     for part, data in files.items():
         if not part.endswith(".rels"):
             continue
-        try:
-            root = E.fromstring(data)
-        except E.ParseError as exc:
-            errors.append(f"{part}: {exc}")
+        root = parsed.get(part)
+        if root is None:
             continue
         ids = set()
         if part == "_rels/.rels":
@@ -86,6 +96,7 @@ def audit(path):
             parent, filename = posixpath.split(part)
             source = posixpath.join(posixpath.dirname(parent), filename[:-5])
         base = posixpath.dirname(source)
+        relationship_ids[source] = ids
         for rel in root:
             rid = rel.get("Id")
             if rid in ids:
@@ -100,14 +111,25 @@ def audit(path):
                                              else posixpath.join(base, target.split("#")[0]))
                 if resolved not in files:
                     errors.append(f"{part}: missing target {target}")
-        if source in files and source.endswith(".xml"):
-            for el in E.fromstring(files[source]).iter():
-                for attr, value in el.attrib.items():
-                    if attr.startswith("{" + R + "}") and value and value not in ids:
-                        errors.append(f"{source}: missing relationship {value}")
+    for source, root in parsed.items():
+        if not source.endswith(".xml"):
+            continue
+        ids = relationship_ids.get(source, set())
+        for el in root.iter():
+            for attr, value in el.attrib.items():
+                if attr.startswith("{" + R + "}") and value and value not in ids:
+                    errors.append(f"{source}: missing relationship {value}")
     summaries = []
-    for number, part in enumerate(slide_parts(files), 1):
-        x = E.fromstring(files[part])
+    try:
+        parts = slide_parts(files)
+    except (KeyError, E.ParseError) as exc:
+        parts = []
+        errors.append(f"Presentation slide list cannot be read: {exc}")
+    for number, part in enumerate(parts, 1):
+        x = parsed.get(part)
+        if x is None:
+            errors.append(f"{part}: missing or invalid slide XML")
+            continue
         shapes = [e.get("id") for e in x.findall(".//p:cNvPr", NS)]
         times = [e.get("id") for e in x.findall(".//p:cTn", NS)]
         if len(shapes) != len(set(shapes)):
@@ -158,12 +180,30 @@ def add_effects(x, effects, width, height):
         next_id += 1
         return node
 
-    outer = ctn(child(seq.find("p:childTnLst", NS), P, "par"), fill="hold")
-    condition = child(child(outer, P, "stCondLst"), P, "cond", evt="onBegin", delay=0)
-    child(condition, P, "tn", val=seq.get("id"))
-    inner = ctn(child(child(outer, P, "childTnLst"), P, "par"), fill="hold")
-    child(child(inner, P, "stCondLst"), P, "cond", delay=0)
-    group = child(inner, P, "childTnLst")
+    # Reuse the first slide-start group. A second mainSeq group waits for the
+    # first group's media; a sibling outside mainSeq disappears from the native
+    # animation pane. Sharing the initial group keeps absolute starts editable.
+    sequence_children = seq.find("p:childTnLst", NS)
+    first = sequence_children.find("p:par/p:cTn", NS)
+    group = None
+    if first is not None:
+        for cond in first.findall("p:stCondLst/p:cond", NS):
+            target = cond.find("p:tn", NS)
+            if (cond.get("evt") == "onBegin" and cond.get("delay", "0") == "0"
+                    and target is not None and target.get("val") == seq.get("id")):
+                inner = first.find("p:childTnLst/p:par/p:cTn", NS)
+                delay = inner.find("p:stCondLst/p:cond", NS) if inner is not None else None
+                if delay is not None and delay.get("delay", "0") == "0":
+                    group = inner.find("p:childTnLst", NS)
+    if group is None:
+        holder = E.Element(tag(P, "par"))
+        sequence_children.insert(0, holder)
+        outer = ctn(holder, fill="hold")
+        condition = child(child(outer, P, "stCondLst"), P, "cond", evt="onBegin", delay=0)
+        child(condition, P, "tn", val=seq.get("id"))
+        inner = ctn(child(child(outer, P, "childTnLst"), P, "par"), fill="hold")
+        child(child(inner, P, "stCondLst"), P, "cond", delay=0)
+        group = child(inner, P, "childTnLst")
     all_shapes = x.findall(".//p:cNvPr", NS)
     for spec in effects:
         key = str(spec["shape"])
@@ -200,6 +240,8 @@ def add_effects(x, effects, width, height):
             child(child(st, P, "to"), P, "strVal", val=value)
 
         if kind == "motion":
+            if not all(math.isfinite(float(spec.get(key, 0))) for key in ("fromDx", "fromDy", "dx", "dy")):
+                raise ValueError("Motion coordinates must be finite")
             motion = child(children, P, "animMotion", origin="layout", pathEditMode="relative")
             bh = behavior(motion, ms, 0)
             attrs = child(bh, P, "attrNameLst")
@@ -278,13 +320,13 @@ def animate(source, spec_path, output):
             if int(tr["slide"]) == number:
                 transition(x, tr)
         files[part] = serialize(x, original)
+    result = audit_files(files)
+    if not result["passed"]:
+        raise ValueError(json.dumps(result["errors"]))
     output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(output, "x", zipfile.ZIP_DEFLATED) as z:
         for n, data in files.items():
             z.writestr(n, data)
-    result = audit(output)
-    if not result["passed"]:
-        raise ValueError(json.dumps(result["errors"]))
     return {"output": str(output), "changed_slides": sorted(touched), "audit_passed": True}
 
 
@@ -315,6 +357,8 @@ def wrap(text):
 def srt(source, output, video_duration=None):
     if output.exists():
         raise ValueError("Subtitle output must be new")
+    if video_duration is not None and (not math.isfinite(video_duration) or video_duration <= 0):
+        raise ValueError("Video duration must be finite and > 0")
     cues = json.loads(source.read_text(encoding="utf-8-sig"))["cues"]
     if not cues:
         raise ValueError("No cues")

@@ -94,6 +94,14 @@ class AssetScenes(unittest.TestCase):
         assets.compose(self.library, self.scene, self.output)
         self.assertEqual(json.loads(self.output.read_text())["slides"][0]["elements"][0], title)
 
+    def test_relocated_scene_keeps_local_media_paths_working(self):
+        media = self.root / "recording.mp4"
+        media.write_bytes(b"fixture")
+        self.write_scene([{"kind": "video", "name": "Recording", "path": "recording.mp4"}, self.actor("A")])
+        assets.compose(self.library, self.scene, self.output)
+        e = json.loads(self.output.read_text())["slides"][0]["elements"][0]
+        self.assertEqual((self.output.parent / e["path"]).resolve(), media.resolve())
+
 
 if __name__ == "__main__":
     unittest.main()

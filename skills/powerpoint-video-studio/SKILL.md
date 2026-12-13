@@ -17,6 +17,7 @@ If the platform is unknown, run the helper's Doctor action. Native automation an
 
 ## Choose the work needed
 
+- For a new app explainer or a story/layout revision, read [story and visual direction](references/story-and-visual-direction.md). Apply its defaults for sparse text, large visuals, concrete problem scenarios, purposeful custom animation and a clear ending unless the user's brief chooses otherwise.
 - For component animation, transitions and guarded editing, read [native PowerPoint](references/native-powerpoint.md).
 - For custom illustrated scenarios or generating reusable scene components, read [asset-based scenes](references/asset-scenes.md). Generate or source the needed separate resources, then assemble and animate them in PowerPoint.
 - For images, SVGs, recordings, transparent animations, narration and music, read [media and voice](references/media-and-voice.md).
@@ -26,6 +27,8 @@ If the platform is unknown, run the helper's Doctor action. Native automation an
 ## Compose for a moving video
 
 Plan visible actions, narration and durations together. Keep text readable during its actual screen time. Let recordings show the example; use overlays for the general process. Preserve portrait footage and important buttons. Remove idle footage without skipping essential actions.
+
+For app explainers, favor one short headline and a large visual. Remove redundant subtitles and example-specific overlay details. Show the problem's friction and the solution's effect through visible actions, supported by plain spoken narration. Create a specific scenario rather than filling the video with generic bullet slides.
 
 Build explanatory diagrams and text as native, individually addressable objects with stable descriptive names. Reveal components in the spoken sequence. A whole-slide picture is not an editable animated diagram.
 

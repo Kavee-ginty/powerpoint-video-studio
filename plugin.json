@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "powerpoint-video-studio",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Create editable animated PowerPoint videos with narration, music and visual resources on Windows.",
   "repository": "https://github.com/Kavee-ginty/powerpoint-video-studio",
   "author": {"name": "Kavee-ginty", "url": "https://github.com/Kavee-ginty"},
@@ -11,7 +11,7 @@
       "interface": {
         "displayName": "PowerPoint Video Studio",
         "shortDescription": "Animate editable PowerPoint videos",
-        "longDescription": "Generate or reuse separate visual actors, props and backgrounds, assemble custom editable PowerPoint scenes, animate individual components, add transitions, narration, music and recordings, and export MP4 with timed subtitles through Windows desktop PowerPoint. Image generation and transcription use tools available in the user's Codex environment.",
+        "longDescription": "Create clear app explainers with sparse text, large visuals and custom animated scenarios. Generate or reuse separate actors, props and backgrounds, animate editable components, add transitions, narration, music and recordings, and export MP4 with timed subtitles through Windows desktop PowerPoint. Image generation and transcription use tools available in the user's Codex environment.",
         "category": "Productivity",
         "capabilities": [
           "Editable component animation",

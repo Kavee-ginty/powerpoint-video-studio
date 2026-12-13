@@ -100,7 +100,7 @@ if($Action -eq 'Snapshot'){
 }
 if($Action -eq 'Apply'){
  $manifestPath=Full $Snapshot
- $manifest=Get-Content -LiteralPath $manifestPath -Raw|ConvertFrom-Json
+ $manifest=Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8|ConvertFrom-Json
  $candidate=Full $Deck
  $original=Full $manifest.original
  if($candidate -eq $original){throw 'Candidate must be a separate file'}
@@ -145,7 +145,7 @@ try{
  if($Action -eq 'Compose'){
   $output=Fresh $Out
   $specPath=Full $Spec
-  $data=Get-Content -LiteralPath $specPath -Raw|ConvertFrom-Json
+  $data=Get-Content -LiteralPath $specPath -Raw -Encoding UTF8|ConvertFrom-Json
   if(-not $data.slides -or $data.slides.Count -lt 1){throw 'Scene specification needs slides'}
   $presentation=$app.Presentations.Add(0);$owned=$true
   $presentation.PageSetup.SlideWidth=[single](Value $data 'width' 960)
@@ -167,6 +167,7 @@ try{
    $slide.SlideShowTransition.EntryEffect=$effect
    if($effect -ne 0){$slide.SlideShowTransition.Duration=[single](Value $transition 'duration' .6)}
    $names=@{}
+   $media=@()
    foreach($element in $scene.elements){
     $kind=$element.kind;$name=[string]$element.name
     if(-not $name -or $names.ContainsKey($name)){throw 'Element names must be present and unique within each slide'}
@@ -206,18 +207,11 @@ try{
      {$_ -in @('audio','video')} {
       if($kind -eq 'audio'){$x=0;$y=0;$w=1;$h=1}
       $shape=$slide.Shapes.AddMediaObject2($asset,0,-1,$x,$y,$w,$h)
-      $shape.AnimationSettings.PlaySettings.PlayOnEntry=-1
-      if($kind -eq 'audio'){$shape.AnimationSettings.PlaySettings.HideWhileNotPlaying=-1}
-      $shape.AnimationSettings.PlaySettings.StopAfterSlides=[int](Value $element 'acrossSlides' 1)
       $volume=[double](Value $element 'volume' 1)
       if($volume -lt 0 -or $volume -gt 1){throw 'Volume must be between zero and one'}
-      $shape.MediaFormat.Volume=[single]$volume
-      foreach($animation in $slide.TimeLine.MainSequence){
-       if($animation.Shape.Id -eq $shape.Id){
-        $animation.Timing.TriggerType=2
-        $animation.Timing.TriggerDelayTime=[single](Value $element 'start' 0)
-       }
-      }
+      $start=[double](Value $element 'start' 0)
+      if([double]::IsNaN($start) -or [double]::IsInfinity($start) -or $start -lt 0){throw 'Media start must be finite and >= zero'}
+      $media += [pscustomobject]@{shape=$shape;kind=$kind;volume=$volume;start=$start;across=[int](Value $element 'acrossSlides' 1)}
      }
      default {throw "Unsupported element kind: $kind"}
     }
@@ -239,6 +233,22 @@ try{
      $opacity=[double](Value $element 'opacity' 1)
      if($opacity -lt 0 -or $opacity -gt 1){throw 'Opacity must be between zero and one'}
      if($opacity -ne 1){$shape.TextFrame2.TextRange.Font.Fill.Transparency=[single](1-$opacity)}
+    }
+   }
+   # Adding another media object can rebuild earlier playback effects. Configure
+   # all playback first, then restore every volume and absolute start together.
+   foreach($item in $media){
+    $item.shape.AnimationSettings.PlaySettings.PlayOnEntry=-1
+    if($item.kind -eq 'audio'){$item.shape.AnimationSettings.PlaySettings.HideWhileNotPlaying=-1}
+    $item.shape.AnimationSettings.PlaySettings.StopAfterSlides=$item.across
+   }
+   foreach($item in $media){
+    $item.shape.MediaFormat.Volume=[single]$item.volume
+    foreach($animation in $slide.TimeLine.MainSequence){
+     if($animation.Shape.Id -eq $item.shape.Id){
+      $animation.Timing.TriggerType=2
+      $animation.Timing.TriggerDelayTime=[single]$item.start
+     }
     }
    }
   }

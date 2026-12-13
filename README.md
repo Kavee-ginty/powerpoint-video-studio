@@ -1,6 +1,6 @@
 # PowerPoint Video Studio
 
-A skills-only Codex plugin for making editable PowerPoint videos. Version 0.2.0.
+A skills-only Codex plugin for making editable PowerPoint videos. Version 0.3.0.
 
 It packages a reusable workflow plus local helpers. The skill plans scenes, creates native text and diagrams, animates individual components, adds Morph/fade transitions, prepares visual resources, integrates recordings and voice, adds music and subtitles, preserves edits in an open presentation, and exports an MP4 through desktop PowerPoint.
 
@@ -98,11 +98,31 @@ Image-generation access is supplied by the user's Codex environment. The plugin 
 
 See [the asset-scene workflow](skills/powerpoint-video-studio/references/asset-scenes.md) for generation prompts, library/scene JSON and assembly commands.
 
+## Default direction for app videos
+
+App explainers now use a [visual storytelling guide](skills/powerpoint-video-studio/references/story-and-visual-direction.md): short headlines, fewer subtitles, large recordings and illustrations, visible problem scenarios, purposeful component animation, plain narration and a clear ending. Overlays explain the general process while the recording supplies the example. Credits and disclosures are consolidated when requirements allow.
+
+These are creative defaults, not a fixed slide template. Ask for another style when needed. Small edits to existing presentations preserve their approved design.
+
+> Use $powerpoint-video-studio to make an app explainer. Follow its default visual direction: show the problem through a custom animated scenario, use an early solution hook, keep text sparse, enlarge the real workflow recordings, reveal decisions in order, and end with a clear benefit.
+
+## Testing
+
 Portable checks can be run with:
 
 ~~~powershell
 python -m unittest discover -s tests -v
 ~~~
+
+Native checks require Windows, desktop PowerPoint and Python. Use a new disposable output directory:
+
+~~~powershell
+& ".\tests\native_smoke.ps1" -Out "C:\Temp\powerpoint-video-studio-test"
+~~~
+
+The native test covers animation-pane editability, media settings, UTF-8 text, snapshots, conflict guards, backups, rendering, MP4 export and SRT creation. Use `-SkillRoot` to test a separately installed skill. It does not close unrelated presentations. Review the resulting video too; file creation alone does not prove correct motion or audio timing.
+
+See [the verification record](TESTING.md) for tested behavior and limits.
 
 ## Privacy and scope
 
