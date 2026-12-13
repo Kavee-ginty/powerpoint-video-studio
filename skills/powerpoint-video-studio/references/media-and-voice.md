@@ -2,6 +2,8 @@
 
 ## Visual resources
 
+For generating separate actors/props and turning them into custom animated scenes, use [asset-based scenes](asset-scenes.md). This includes the library format and the generation-to-PowerPoint workflow.
+
 Prefer supplied logos, screenshots and artwork. For new images use available image-generation or search tools. Inspect local source art before editing it. Preserve alpha and proportions. Keep attribution and usage conditions in notes. Do not bundle another user's private or branded resources into the skill.
 
 An SVG picture has crisp edges but is not automatically a set of individually animated shapes. Split meaningful components or use native diagram objects when independent animation is needed. Do not invent app screenshots as evidence.

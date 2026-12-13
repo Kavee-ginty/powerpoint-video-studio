@@ -1,6 +1,6 @@
 # PowerPoint Video Studio
 
-A skills-only Codex plugin for making editable PowerPoint videos. Version 0.1.0.
+A skills-only Codex plugin for making editable PowerPoint videos. Version 0.2.0.
 
 It packages a reusable workflow plus local helpers. The skill plans scenes, creates native text and diagrams, animates individual components, adds Morph/fade transitions, prepares visual resources, integrates recordings and voice, adds music and subtitles, preserves edits in an open presentation, and exports an MP4 through desktop PowerPoint.
 
@@ -78,10 +78,31 @@ Official documentation:
 - Additive timed fades, appear/disappear effects and motion paths.
 - Native Morph/fade transition markup.
 - Embedded local images, video, narration and cross-slide background music.
+- Asset-library resolution into independent picture instances, with aspect-ratio preservation, rotation and mirroring.
 - Live-deck snapshots and guarded application of validated changes.
 - Structural package checks and SRT generation from timed cues.
 
 Codex uses the skill's references to orchestrate the creative work. The deterministic helpers are not a one-command director, a transcription engine or a complete PowerPoint SDK. Resource generation and advanced styling use available Codex tools and the user's brief.
+
+## Generate resources and animate custom scenarios
+
+Ask for a visual scenario rather than preparing every picture yourself:
+
+> Use $powerpoint-video-studio to illustrate the problem my app solves. Generate the missing actors, props and background in a consistent style, keep moving objects on separate transparent images, and assemble and animate the scene in PowerPoint.
+
+The skill plans independently moving components, reuses suitable supplied resources, generates or sources missing ones through available Codex tools, records them in a local asset library, and builds each instance as its own PowerPoint picture object. It then adds motion paths, timed state swaps and transitions.
+
+For example, a congestion scene can have a background, shelves, two separately moving vehicles, workers and route overlays. Another app might use customers, documents, devices or service counters. Resource creation follows the requested scenario and style rather than a fixed warehouse template.
+
+Image-generation access is supplied by the user's Codex environment. The plugin does not bundle a model or require an API key of its own. If a required tool is unavailable, Codex explains the missing capability and uses supplied resources or completes the independent work. A picture is independently animatable, but its internal drawing is not automatically editable as native PowerPoint paths.
+
+See [the asset-scene workflow](skills/powerpoint-video-studio/references/asset-scenes.md) for generation prompts, library/scene JSON and assembly commands.
+
+Portable checks can be run with:
+
+~~~powershell
+python -m unittest discover -s tests -v
+~~~
 
 ## Privacy and scope
 

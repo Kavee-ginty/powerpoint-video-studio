@@ -41,7 +41,9 @@ Paths are relative to the JSON file unless absolute. Geometry and font sizes are
 }
 ~~~
 
-Picture elements use kind picture and path,x,y,w,h; preserve source proportions. Audio/video use a local path and embed it, with optional start, volume (0 to 1), and audio acrossSlides. Audio is hidden during playback.
+Picture elements use kind picture and path,x,y,w,h. Images default to fit contain, centered inside the supplied frame while preserving source proportions; use fit stretch only when intentional. Optional rotation (degrees), flipHorizontal and flipVertical transform the placed instance. Element order is back-to-front. [Asset-based scenes](asset-scenes.md) resolve reusable generated or supplied resources into these picture elements.
+
+Audio/video use a local path and embed it, with optional start, volume (0 to 1), and audio acrossSlides. Audio is hidden during playback.
 
 Compose is a focused bootstrap, not a complete layout engine. Use available presentation tools or project-local native scripts for advanced work. Native explanatory diagrams are appropriate; do not approximate decorative photographs with primitives.
 
@@ -65,7 +67,7 @@ Compose is a focused bootstrap, not a complete layout engine. Use available pres
 python "<skill>/scripts/pptx_tools.py" animate "<source.pptx>" "<effects.json>" "<new-candidate.pptx>"
 ~~~
 
-Starts are absolute seconds after the incoming transition. Motion dx,dy are displacement in PowerPoint points. Supported effects: fade-in, fade-out, appear, disappear and motion. Effects append to automatic timing. Inspect existing entrances before adding another one to the same shape.
+Starts are absolute seconds after the incoming transition. Motion dx,dy are endpoint offsets from the shape's original position in PowerPoint points. Optional fromDx,fromDy set a leg's starting offsets (default zero), so a later return leg can begin at the previous endpoint. Supported effects: fade-in, fade-out, appear, disappear and motion. Effects append to automatic timing. Inspect existing entrances before adding another one to the same shape.
 
 Morph uses native markup supported by current desktop PowerPoint. Older editions may not support it. Fade and none are also supported.
 

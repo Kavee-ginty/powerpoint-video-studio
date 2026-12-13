@@ -187,7 +187,22 @@ try{
       $shape.Fill.Solid();$shape.Fill.ForeColor.RGB=Color (Value $element 'fill' '#EEEEEE')
       $shape.Line.Visible=0
      }
-     'picture' {$shape=$slide.Shapes.AddPicture($asset,0,-1,$x,$y,$w,$h)}
+     'picture' {
+      $fit=Value $element 'fit' 'contain'
+      if($fit -notin @('contain','stretch')){throw "Unsupported picture fit: $fit"}
+      if($fit -eq 'stretch'){
+       $shape=$slide.Shapes.AddPicture($asset,0,-1,$x,$y,$w,$h)
+      }else{
+       $shape=$slide.Shapes.AddPicture($asset,0,-1,$x,$y,-1,-1)
+       $nativeW=[double]$shape.Width;$nativeH=[double]$shape.Height
+       if($nativeW -le 0 -or $nativeH -le 0){throw "Invalid image dimensions: $asset"}
+       $scale=[Math]::Min($w/$nativeW,$h/$nativeH)
+       $shape.LockAspectRatio=-1
+       $shape.Width=[single]($nativeW*$scale)
+       $shape.Left=[single]($x+($w-$shape.Width)/2)
+       $shape.Top=[single]($y+($h-$shape.Height)/2)
+      }
+     }
      {$_ -in @('audio','video')} {
       if($kind -eq 'audio'){$x=0;$y=0;$w=1;$h=1}
       $shape=$slide.Shapes.AddMediaObject2($asset,0,-1,$x,$y,$w,$h)
@@ -207,6 +222,9 @@ try{
      default {throw "Unsupported element kind: $kind"}
     }
     $shape.Name=$name
+    $shape.Rotation=[single](Value $element 'rotation' 0)
+    if(Value $element 'flipHorizontal' $false){$shape.Flip(0)}
+    if(Value $element 'flipVertical' $false){$shape.Flip(1)}
     if($kind -in @('text','box')){
      $shape.TextFrame.TextRange.Text=[string](Value $element 'text' '')
      $shape.TextFrame.WordWrap=-1

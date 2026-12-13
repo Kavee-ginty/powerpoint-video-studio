@@ -1,6 +1,6 @@
 ---
 name: powerpoint-video-studio
-description: Create editable PowerPoint videos with individually animated elements, timed transitions, narration, music and visual resources, or revise an animated deck while preserving live user edits. Use for PowerPoint-based video work, not general video editing.
+description: Create editable PowerPoint videos and custom illustrated scenarios using generated or supplied visual assets, individually animated elements, transitions, narration and music. Revise existing animated decks while preserving live user edits. Use for PowerPoint-based video work, not general video editing.
 ---
 
 # PowerPoint Video Studio
@@ -18,6 +18,7 @@ If the platform is unknown, run the helper's Doctor action. Native automation an
 ## Choose the work needed
 
 - For component animation, transitions and guarded editing, read [native PowerPoint](references/native-powerpoint.md).
+- For custom illustrated scenarios or generating reusable scene components, read [asset-based scenes](references/asset-scenes.md). Generate or source the needed separate resources, then assemble and animate them in PowerPoint.
 - For images, SVGs, recordings, transparent animations, narration and music, read [media and voice](references/media-and-voice.md).
 - For captions and timing, read [timing and captions](references/timing-and-captions.md).
 - Before delivery, follow [verification and delivery](references/verification-and-delivery.md).
@@ -31,6 +32,8 @@ Build explanatory diagrams and text as native, individually addressable objects 
 Use Morph when it explains continuity. Preserve matching names and proportions across slides. Use forced !!Name matching selectively when ordinary matching fails. Do not impose Morph on unrelated compositions because a previous project used it.
 
 Use supplied resources first. Generate or source missing artwork where it helps the story. Keep provenance and credits in project notes. Ask for a real screen recording when actual app behavior is required and inaccessible; continue independent scenes while waiting.
+
+For an illustrated scenario, treat the scene as a set of reusable assets and named instances: background, actors, props and overlays. Keep moving objects separate from the background. Generate missing resources with available tools instead of stopping at a resource wish list. Assemble them as separate picture objects, then use motion paths, state changes and native transitions to tell the scenario. An imported picture can be animated independently; its internal drawing is not automatically editable.
 
 ## Preserve the user's work
 

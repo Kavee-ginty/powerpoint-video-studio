@@ -205,7 +205,8 @@ def add_effects(x, effects, width, height):
             attrs = child(bh, P, "attrNameLst")
             child(attrs, P, "attrName").text = "ppt_x"
             child(attrs, P, "attrName").text = "ppt_y"
-            child(motion, P, "from", x=0, y=0)
+            child(motion, P, "from", x=round(float(spec.get("fromDx", 0)) / width * 100000),
+                  y=round(float(spec.get("fromDy", 0)) / height * 100000))
             child(motion, P, "to", x=round(float(spec.get("dx", 0)) / width * 100000),
                   y=round(float(spec.get("dy", 0)) / height * 100000))
         elif kind in ["appear", "disappear"]:
