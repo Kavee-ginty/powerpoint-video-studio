@@ -1,6 +1,6 @@
 {
   "name": "powerpoint-video-studio",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "repository": "https://github.com/Kavee-ginty/powerpoint-video-studio",
   "author": {"name": "Kavee-ginty", "url": "https://github.com/Kavee-ginty"},
   "description": "Create editable animated PowerPoint videos with narration, music and visual resources on Windows.",

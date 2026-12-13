@@ -1,6 +1,11 @@
 [CmdletBinding()]
 param([string]$Destination)
 $ErrorActionPreference='Stop'
+function FileHash([string]$Path){
+ $stream=[IO.File]::OpenRead($Path);$sha=[Security.Cryptography.SHA256]::Create()
+ try{return ([BitConverter]::ToString($sha.ComputeHash($stream))).Replace('-','')}
+ finally{$sha.Dispose();$stream.Dispose()}
+}
 $source=Join-Path $PSScriptRoot 'skills\powerpoint-video-studio'
 if(-not $Destination){
  $Destination=Join-Path ([Environment]::GetFolderPath('UserProfile')) '.agents\skills\powerpoint-video-studio'
@@ -15,7 +20,7 @@ $copied=Get-ChildItem -LiteralPath $source -File -Recurse
 foreach($file in $copied){
  $relative=$file.FullName.Substring($source.Length).TrimStart('\','/')
  $target=Join-Path $destinationPath $relative
- if((Get-FileHash -LiteralPath $file.FullName).Hash -ne (Get-FileHash -LiteralPath $target).Hash){
+ if((FileHash $file.FullName) -ne (FileHash $target)){
   throw "Installed copy failed verification: $relative"
  }
 }

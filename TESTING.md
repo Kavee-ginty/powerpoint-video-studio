@@ -1,6 +1,6 @@
 # Verification record
 
-Version 0.3.0, tested on 14 December 2026 with Windows, desktop PowerPoint 16.0, Windows PowerShell 5.1 and Python 3.12. Disposable presentations and isolated install directories were used.
+Version 0.3.1, tested on 14 December 2026 with Windows, desktop PowerPoint 16.0, Windows PowerShell 5.1 and Python 3.12. Disposable presentations and isolated install directories were used.
 
 ## Automated and native checks
 
@@ -23,6 +23,7 @@ Version 0.3.0, tested on 14 December 2026 with Windows, desktop PowerPoint 16.0,
 - Rebase existing local picture/audio/video paths when resolving a scene into a different directory.
 - Check XML throughout the package and references whose entire relationship part is missing. Validate a candidate before creating its output file.
 - Reject nonfinite motion coordinates and subtitle video durations.
+- Hash files with .NET directly, so snapshots and installer verification work even when a child PowerShell inherits an incompatible module search path.
 
 ## Reproduce
 

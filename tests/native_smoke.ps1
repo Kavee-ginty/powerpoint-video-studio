@@ -11,6 +11,11 @@ $driver=Join-Path $SkillRoot 'scripts\powerpoint.ps1'
 $portable=Join-Path $SkillRoot 'scripts\pptx_tools.py'
 $checks=@()
 function Assert($ok,[string]$message){if(-not $ok){throw $message};$script:checks+=$message;Write-Output "PASS: $message"}
+function FileHash([string]$Path){
+ $stream=[IO.File]::OpenRead($Path);$sha=[Security.Cryptography.SHA256]::Create()
+ try{return ([BitConverter]::ToString($sha.ComputeHash($stream))).Replace('-','')}
+ finally{$sha.Dispose();$stream.Dispose()}
+}
 function ReadSlide([string]$path){
  Add-Type -AssemblyName System.IO.Compression.FileSystem
  $zip=[IO.Compression.ZipFile]::OpenRead($path)
@@ -67,12 +72,12 @@ try{
  & $driver -Action Snapshot -Deck $original -Out (Join-Path $root 'snapshot')
  Assert ((ReadSlide (Join-Path $root 'snapshot\source-live.pptx')) -match 'Live edit before snapshot') 'Snapshot captures unsaved live text'
  $candidate=Join-Path $root 'candidate.pptx';$live.SaveCopyAs($candidate,24)
- $before=(Get-FileHash -LiteralPath $original).Hash
+ $before=FileHash $original
  $live.Slides.Item(1).Shapes.Item('Title').TextFrame.TextRange.Text='Later unsaved user edit'
  $blocked=$false
  try{& $driver -Action Apply -Deck $candidate -Snapshot (Join-Path $root 'snapshot\snapshot.json')}catch{$blocked=$_.Exception.Message -match 'Source changed'}
  Assert ($blocked -and $live.Saved -ne -1) 'Apply rejects later unsaved user edits'
- Assert ((Get-FileHash -LiteralPath $original).Hash -eq $before) 'Rejected apply leaves disk original intact'
+ Assert ((FileHash $original) -eq $before) 'Rejected apply leaves disk original intact'
  $conflicts=@(Get-ChildItem -LiteralPath (Join-Path $root 'snapshot') -Filter 'concurrent-user-edits-*.pptx')
  Assert ($conflicts.Count -eq 1 -and (ReadSlide $conflicts[0].FullName) -match 'Later unsaved user edit') 'Conflict copy preserves latest text'
  & $driver -Action Snapshot -Deck $original -Out (Join-Path $root 'fresh-snapshot')

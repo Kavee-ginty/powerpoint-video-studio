@@ -35,7 +35,11 @@ function Fresh([string]$Path){
  if(-not(Test-Path -LiteralPath $parent)){New-Item -ItemType Directory -Path $parent -Force|Out-Null}
  return $resolved
 }
-function Hash([string]$Path){return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()}
+function Hash([string]$Path){
+ $stream=[IO.File]::OpenRead($Path);$sha=[Security.Cryptography.SHA256]::Create()
+ try{return ([BitConverter]::ToString($sha.ComputeHash($stream))).Replace('-','').ToLowerInvariant()}
+ finally{$sha.Dispose();$stream.Dispose()}
+}
 function JsonFile($Object,[string]$Path){
  $Object|ConvertTo-Json -Depth 16|Set-Content -LiteralPath $Path -Encoding utf8
 }

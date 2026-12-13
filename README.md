@@ -1,6 +1,6 @@
 # PowerPoint Video Studio
 
-A skills-only Codex plugin for making editable PowerPoint videos. Version 0.3.0.
+A skills-only Codex plugin for making editable PowerPoint videos. Version 0.3.1.
 
 It packages a reusable workflow plus local helpers. The skill plans scenes, creates native text and diagrams, animates individual components, adds Morph/fade transitions, prepares visual resources, integrates recordings and voice, adds music and subtitles, preserves edits in an open presentation, and exports an MP4 through desktop PowerPoint.
 
