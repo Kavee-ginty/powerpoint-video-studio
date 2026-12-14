@@ -1,5 +1,17 @@
 # Verification record
 
+## Version 0.4.0
+
+Tested on Windows on 14 December 2026 using Edge, desktop PowerPoint 16.0, Python 3.12, Playwright 1.66.0 and imageio-ffmpeg 0.8.2. All 35 offline tests passed. The native PowerPoint suite passed all 13 standard assertions plus a check for an already open presentation.
+
+A fresh standalone installation recorded a disposable HTTP app on a loopback address. The test entered a lane, selected a service, submitted the form and verified the delayed confirmation in both desktop and phone layouts. Both clips retained the final result and lost about 1.9 seconds of still waiting each. The test also exercised scrolling, same-origin navigation and disabling both click cues and idle trimming. Password entry, unexpected popups, off-site navigation and a missing result failed without delivering clips.
+
+PowerPoint composed the generated scene into two slides. Both embedded MP4s matched the captured files byte for byte. The presentation passed the package audit with no external media. The 1920 x 1080 export decoded successfully and ran for 14.19 seconds. Sampled frames showed the initial state, entry, service choice, pending state and confirmation in each layout.
+
+Run the [browser test](tests/browser_smoke.py) with the optional [recording environment](skills/powerpoint-video-studio/references/browser-recording.md) and a new output directory. Pass --skill with the installed skill directory to check another installation. Use the resulting capture/scene.json with Compose and inspect the exported video. These results cover Edge and an isolated demo app. They do not establish compatibility with every web app, browser or authentication system.
+
+## Previous release
+
 Version 0.3.1, tested on 14 December 2026 with Windows, desktop PowerPoint 16.0, Windows PowerShell 5.1 and Python 3.12. Disposable presentations and isolated install directories were used.
 
 ## Automated and native checks

@@ -1,6 +1,6 @@
 # PowerPoint Video Studio
 
-A skills-only Codex plugin for making editable PowerPoint videos. Version 0.3.1.
+A skills-only Codex plugin for making editable PowerPoint videos. Version 0.4.0.
 
 It packages a reusable workflow plus local helpers. The skill plans scenes, creates native text and diagrams, animates individual components, adds Morph/fade transitions, prepares visual resources, integrates recordings and voice, adds music and subtitles, preserves edits in an open presentation, and exports an MP4 through desktop PowerPoint.
 
@@ -74,6 +74,7 @@ Official documentation:
 
 ## What is automated
 
+- Browser capture in desktop and emulated phone layouts, with click cues, result checks and timed MP4 clips.
 - Native deck composition from scene JSON, rendering and video export.
 - Additive timed fades, appear/disappear effects and motion paths.
 - Native Morph/fade transition markup.
@@ -83,6 +84,16 @@ Official documentation:
 - Structural package checks and SRT generation from timed cues.
 
 Codex uses the skill's references to orchestrate the creative work. The deterministic helpers are not a one-command director, a transcription engine or a complete PowerPoint SDK. Resource generation and advanced styling use available Codex tools and the user's brief.
+
+## Record a working web app
+
+> Use $powerpoint-video-studio to record the pickup workflow in my local demo app. Inspect the controls, enter sample data, select a service and show the confirmation. Record desktop and phone views, trim idle waits, and embed both clips in an editable PowerPoint.
+
+Codex prepares a workflow from the accessible app. The recorder runs it in a fresh browser session per layout, so use a demo environment where actions can safely repeat. It checks the expected visible result, highlights interactions and trims nearly still footage during explicit waits. Each capture includes silent H.264 clips, an action timing map and a scene file. Add voice and music separately.
+
+Browser recording uses optional Playwright and imageio-ffmpeg dependencies. The [setup and workflow guide](skills/powerpoint-video-studio/references/browser-recording.md) includes a sample plan. Existing installs can refresh the marketplace with `codex plugin marketplace upgrade powerpoint-video-studio` and then run the plugin add command above.
+
+The recorder supports a single browser tab on one app origin. Phone mode emulates the mobile web layout. Use supplied footage for native device screens, sign-ins and multi-window flows.
 
 ## Generate resources and animate custom scenarios
 
@@ -112,6 +123,12 @@ Portable checks can be run with:
 
 ~~~powershell
 python -m unittest discover -s tests -v
+~~~
+
+After setting up the recorder, run the isolated browser test with the recorder Python interpreter. It starts a temporary loopback demo and requires a fresh output folder.
+
+~~~powershell
+& "$env:LOCALAPPDATA\PowerPointVideoStudio\capture-0.4\Scripts\python.exe" -B tests/browser_smoke.py .\test-output\browser
 ~~~
 
 Native checks require Windows, desktop PowerPoint and Python. Use a new disposable output directory:

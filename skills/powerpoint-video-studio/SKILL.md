@@ -1,6 +1,6 @@
 ---
 name: powerpoint-video-studio
-description: Create editable PowerPoint videos and custom illustrated scenarios using generated or supplied visual assets, individually animated elements, transitions, narration and music. Revise existing animated decks while preserving live user edits. Use for PowerPoint-based video work, not general video editing.
+description: Record web app workflows on desktop and emulated phone layouts for PowerPoint demos. Create editable PowerPoint videos with illustrated scenarios, individual animations, transitions, narration and music. Revise existing decks while preserving live edits.
 ---
 
 # PowerPoint Video Studio
@@ -16,6 +16,8 @@ For an existing deck, inspect its structure and native renders. Capture the curr
 If the platform is unknown, run the helper's Doctor action. Native automation and video export in this package require Windows and desktop Microsoft PowerPoint. A skill does not install or license PowerPoint. On an unsupported host, complete portable planning or asset work and state which native steps remain.
 
 ## Choose the work needed
+
+- To record an accessible web app for a demo, read [browser recording](references/browser-recording.md). Inspect the app, write a workflow using demo data, capture and verify the actual result, then embed the clips. Use a fresh session per requested layout. Each session repeats the actions, so account for remote state before running a second take.
 
 - For a new app explainer or a story/layout revision, read [story and visual direction](references/story-and-visual-direction.md). Apply its defaults for sparse text, large visuals, concrete problem scenarios, purposeful custom animation and a clear ending unless the user's brief chooses otherwise.
 - For component animation, transitions and guarded editing, read [native PowerPoint](references/native-powerpoint.md).

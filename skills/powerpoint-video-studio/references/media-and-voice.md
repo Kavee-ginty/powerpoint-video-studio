@@ -10,6 +10,8 @@ An SVG picture has crisp edges but is not automatically a set of individually an
 
 ## Recordings
 
+For new web app footage, follow [browser recording](browser-recording.md). Use the generated timing map to align editable narration. Check the real click, wait and result in the rendered slide.
+
 Inspect footage before choosing cuts. Identify the full required action sequence and remove idle intervals. Preserve relevant clicks, confirmations, role changes and completion states. Store source intervals in a cut map. Do not call accelerated or rearranged clips an uninterrupted recording.
 
 Preserve portrait footage and enlarge it vertically. Retain desktop footage's useful width and controls. Keep overlays short enough to follow the recording.

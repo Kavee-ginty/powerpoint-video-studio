@@ -1,16 +1,17 @@
 {
   "name": "powerpoint-video-studio",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "repository": "https://github.com/Kavee-ginty/powerpoint-video-studio",
   "author": {"name": "Kavee-ginty", "url": "https://github.com/Kavee-ginty"},
-  "description": "Create editable animated PowerPoint videos with narration, music and visual resources on Windows.",
+  "description": "Record web app workflows and create editable animated PowerPoint videos with narration and music on Windows.",
   "skills": "./skills/",
   "interface": {
     "displayName": "PowerPoint Video Studio",
     "shortDescription": "Animate editable PowerPoint videos",
-    "longDescription": "Create clear app explainers with sparse text, large visuals and custom animated scenarios. Generate or reuse separate actors, props and backgrounds, animate editable components, add transitions, narration, music and recordings, and export MP4 with timed subtitles through Windows desktop PowerPoint. Image generation and transcription use tools available in the user's Codex environment.",
+    "longDescription": "Record browser workflows in desktop or phone layouts using optional Playwright and FFmpeg tools. Create clear app explainers with sparse text, large visuals and custom animated scenarios. Generate or reuse separate actors, props and backgrounds, animate editable components, add transitions, narration, music and recordings, and export MP4 with timed subtitles through Windows desktop PowerPoint. Image generation and transcription use tools available in the user's Codex environment.",
     "category": "Productivity",
     "capabilities": [
+      "Browser recording with click cues and result checks",
       "Editable component animation",
       "Native PowerPoint transitions",
       "Narration and background music",
