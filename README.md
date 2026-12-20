@@ -12,6 +12,12 @@ It packages a reusable workflow plus local helpers. The skill plans scenes, crea
 
 A presenter asks for a rocket launch. The demo shows how Codex plans the scene, then PowerPoint animates the countdown and liftoff. The finished video uses a one-second opening fade, a short hold and a gradual fade out. Music by BerryDeep. The demo and captions are separate from the installed skill.
 
+## More videos made with PowerPoint Video Studio
+
+| [Omashu demo](https://youtu.be/YcQVI_foToc) | [KindBite demo](https://youtu.be/h7vkRQJCXrE) |
+| :---: | :---: |
+| [![Watch the Omashu demo on YouTube](https://i.ytimg.com/vi/YcQVI_foToc/maxresdefault.jpg)](https://youtu.be/YcQVI_foToc) | [![Watch the KindBite demo on YouTube](https://i.ytimg.com/vi/h7vkRQJCXrE/maxresdefault.jpg)](https://youtu.be/h7vkRQJCXrE) |
+
 ## Smooth openings and endings
 
 Use [the finishing helper](skills/powerpoint-video-studio/references/smooth-export.md) on a fresh PowerPoint export. It adds 3.5 seconds and can mix a separate music track and shift SRT captions with the narration.
