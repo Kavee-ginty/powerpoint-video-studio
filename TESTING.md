@@ -1,5 +1,9 @@
 # Verification record
 
+## Version 0.5.0
+
+All 38 offline tests passed on Windows with Python 3.12 and FFmpeg. The finishing tests cover silent and musical exports, fade direction, duration, caption rollover and output protection. A narrated 22.58-second desktop PowerPoint export produced a 26.08-second MP4. Its shifted cues match the rocket demo captions. The published demo uses the original remixed soundtrack and runs for 26 seconds.
+
 ## Version 0.4.0
 
 Tested on Windows on 14 December 2026 using Edge, desktop PowerPoint 16.0, Python 3.12, Playwright 1.66.0 and imageio-ffmpeg 0.8.2. All 35 offline tests passed. The native PowerPoint suite passed all 13 standard assertions plus a check for an already open presentation.

@@ -24,6 +24,7 @@ If the platform is unknown, run the helper's Doctor action. Native automation an
 - For custom illustrated scenarios or generating reusable scene components, read [asset-based scenes](references/asset-scenes.md). Generate or source the needed separate resources, then assemble and animate them in PowerPoint.
 - For images, SVGs, recordings, transparent animations, narration and music, read [media and voice](references/media-and-voice.md).
 - For captions and timing, read [timing and captions](references/timing-and-captions.md).
+- For a finished video, use [smooth export](references/smooth-export.md) by default. Reserve 3.5 seconds inside the brief, fade in before speech, hold the final frame and fade out with the music. Respect requested hard cuts, loops, existing fades and fixed runtimes.
 - Before delivery, follow [verification and delivery](references/verification-and-delivery.md).
 
 ## Compose for a moving video
@@ -62,6 +63,10 @@ Do not fabricate results, application behavior or provenance. Invocation does no
 & "<skill>/scripts/powerpoint.ps1" -Action Inspect -Deck "<candidate.pptx>" -Out "<inspection.json>"
 & "<skill>/scripts/powerpoint.ps1" -Action Render -Deck "<candidate.pptx>" -Out "<new-render-folder>"
 python "<skill>/scripts/pptx_tools.py" audit "<candidate.pptx>"
+~~~
+
+~~~powershell
+python "<skill>/scripts/finish_video.py" "<native.mp4>" "<finished.mp4>"
 ~~~
 
 Paths are inputs; no project-specific media or paths are bundled. Read helper help and the relevant reference before mutations.

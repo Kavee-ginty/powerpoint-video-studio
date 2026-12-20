@@ -1,8 +1,18 @@
 # PowerPoint Video Studio
 
-A skills-only Codex plugin for making editable PowerPoint videos. Version 0.4.0.
+A skills-only Codex plugin for making editable PowerPoint videos. Version 0.5.0.
 
 It packages a reusable workflow plus local helpers. The skill plans scenes, creates native text and diagrams, animates individual components, adds Morph/fade transitions, prepares visual resources, integrates recordings and voice, adds music and subtitles, preserves edits in an open presentation, and exports an MP4 through desktop PowerPoint.
+
+## Watch the demo
+
+[Watch or download the 26-second rocket launch (MP4)](https://github.com/Kavee-ginty/powerpoint-video-studio/raw/refs/heads/main/demo/pvs-rocket.mp4) · [Captions](demo/pvs-rocket.srt)
+
+A presenter asks for a rocket launch. The demo shows how Codex plans the scene, then PowerPoint animates the countdown and liftoff. The finished video uses a one-second opening fade, a short hold and a gradual fade out. Music by BerryDeep. The demo and captions are separate from the installed skill.
+
+## Smooth openings and endings
+
+Use [the finishing helper](skills/powerpoint-video-studio/references/smooth-export.md) on a fresh PowerPoint export. It adds 3.5 seconds and can mix a separate music track and shift SRT captions with the narration.
 
 ## Install with one agent prompt
 
@@ -21,7 +31,7 @@ Both forms provide the same workflow. Install one form, not both. Installation d
 - Windows with installed, activated desktop Microsoft PowerPoint for native automation and rendering.
 - Codex with permission to execute local PowerShell and Python 3.10+.
 - Optional image-generation, image-search, transcription or speech tools in the user's Codex environment.
-- Optional FFmpeg for media trimming, sound preparation and export inspection.
+- FFmpeg or imageio-ffmpeg for optional smooth exports, media trimming and sound preparation.
 
 PowerPoint for the web is not the native rendering engine. The plugin does not include PowerPoint, a Microsoft license, image models, speech models, API keys or a hosted renderer. Non-Windows users can use the planning and portable XML/subtitle helpers; the included native driver is Windows-only.
 
