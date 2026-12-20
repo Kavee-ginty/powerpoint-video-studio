@@ -6,6 +6,8 @@ It packages a reusable workflow plus local helpers. The skill plans scenes, crea
 
 ## Watch the demo
 
+[![Watch the 26-second PowerPoint Video Studio rocket launch demo](demo/pvs-thumbnail.png)](https://cdn.jsdelivr.net/gh/Kavee-ginty/powerpoint-video-studio@main/demo/pvs-rocket.mp4)
+
 [Watch or download the 26-second rocket launch (MP4)](https://github.com/Kavee-ginty/powerpoint-video-studio/raw/refs/heads/main/demo/pvs-rocket.mp4) · [Captions](demo/pvs-rocket.srt)
 
 A presenter asks for a rocket launch. The demo shows how Codex plans the scene, then PowerPoint animates the countdown and liftoff. The finished video uses a one-second opening fade, a short hold and a gradual fade out. Music by BerryDeep. The demo and captions are separate from the installed skill.
